@@ -1,0 +1,15 @@
+title = "pxm-integration-platform gitleaks config"
+
+[extend]
+useDefault = true
+
+# Documented development-only fallbacks and test fixtures; production refuses to start with them.
+[[allowlists]]
+description = "dev-only and test fixture secrets"
+regexes = [
+  '''dev-dam-secret-change-me''',
+  '''test-dam-secret-[0-9]+''',
+  '''whsec_(test|known)_secret_[0-9a-z_]+''',
+  '''wrong-secret-value-[0-9]+''',
+]+''',
+]

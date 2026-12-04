@@ -1,0 +1,45 @@
+{
+  "name": "pxm-integration-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Product information + product experience platform (PIM/PXM) with a typed data model, a safe formula engine, workflows, channel readiness, REST + GraphQL APIs, signed webhooks, ERP XML integration, AI enrichment with human review and an MCP server.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build:web": "tsx scripts/build-web.ts",
+    "dev": "npm run build:web && tsx watch src/main.ts",
+    "build": "npm run build:web && tsc -p tsconfig.build.json",
+    "start": "node dist/main.js",
+    "typecheck": "npm run build:web && tsc --noEmit && tsc -p tsconfig.web.json",
+    "lint": "npm run build:web && eslint .",
+    "test": "npm run build:web && vitest run",
+    "test:coverage": "npm run build:web && vitest run --coverage",
+    "demo": "tsx scripts/demo-client.ts",
+    "mcp": "tsx src/mcp/stdio.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.17.0",
+    "@hono/node-server": "2.1.11",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "fast-xml-parser": "5.12.1",
+    "graphql": "17.1.0",
+    "hono": "4.13.23",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.4",
+    "@vitest/coverage-v8": "5.1.2",
+    "esbuild": "0.28.2",
+    "eslint": "10.15.0",
+    "eslint-plugin-security": "4.2.1",
+    "globals": "17.14.0",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  }
+}

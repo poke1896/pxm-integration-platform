@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PXM Integration Platform · supermarket catalog demo</title>
+    <meta name="description" content="Live demo of a product information and product experience platform: data model, formulas, workflow, channel readiness, ERP XML import, signed webhooks, GraphQL and AI enrichment with human review." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap" />
+    <link rel="stylesheet" href="/app.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header class="store-bar">
+      <div class="store-bar__brand">
+        <span class="store-bar__logo" aria-hidden="true">PXM</span>
+        <div>
+          <h1>Supermarket catalog, live</h1>
+          <p>A product information + product experience platform. Every label below is real data flowing through the API.</p>
+        </div>
+      </div>
+      <nav class="store-bar__links" aria-label="Developer links">
+        <a href="/openapi.json">OpenAPI</a>
+        <a href="#graphql">GraphQL</a>
+        <a href="https://github.com/poke1896/pxm-integration-platform">Source</a>
+      </nav>
+    </header>
+
+    <section class="controls" aria-label="Demo controls">
+      <div class="role-switch" role="radiogroup" aria-label="Act as">
+        <span class="role-switch__label">Act as</span>
+        <button type="button" role="radio" data-key="demo-editor" aria-checked="true">Ana, editor</button>
+        <button type="button" role="radio" data-key="demo-reviewer" aria-checked="false">Luis, reviewer</button>
+        <button type="button" role="radio" data-key="demo-publisher" aria-checked="false">Sofía, publisher</button>
+        <button type="button" role="radio" data-key="demo-integration" aria-checked="false">ERP integration</button>
+      </div>
+      <div class="controls__actions">
+        <label class="locale">
+          Labels in
+          <select id="locale">
+            <option value="es-CR">Español (CR)</option>
+            <option value="en-US">English (US)</option>
+          </select>
+        </label>
+        <button type="button" class="btn btn--ink" id="erp-import">Import ERP file</button>
+        <a class="btn" id="feed-link" href="/api/v1/channels/webstore/feed?format=csv">Download web store feed</a>
+      </div>
+    </section>
+
+    <details class="tour" open>
+      <summary>Try it in 5 steps</summary>
+      <ol>
+        <li>Open the <strong>Snacks</strong> aisle and click a pale label marked <strong>Enrichment</strong>.</li>
+        <li>As <strong>Ana, editor</strong>, change the price and save. The price with IVA and the price per 100 g recalculate, and an event prints on the receipt.</li>
+        <li>Click <strong>Move to In review</strong>. If something is missing, the message says exactly what.</li>
+        <li>Switch to <strong>Luis, reviewer</strong> and approve, then to <strong>Sofía, publisher</strong> and publish. Ana cannot approve her own change.</li>
+        <li>Click <strong>Import ERP file</strong> and send it twice. The second time nothing is duplicated.</li>
+      </ol>
+    </details>
+
+    <main class="store">
+      <nav class="aisles" aria-label="Aisles">
+        <h2 class="aisles__title">Aisles</h2>
+        <ul id="aisles"></ul>
+        <form class="search" id="search" role="search">
+          <label for="q">Find a product</label>
+          <input id="q" name="q" type="search" placeholder="SKU, brand or name" autocomplete="off" />
+        </form>
+      </nav>
+
+      <section class="shelf" aria-labelledby="shelf-title">
+        <div class="shelf__head">
+          <h2 id="shelf-title">All aisles</h2>
+          <p id="shelf-count" class="shelf__count"></p>
+        </div>
+        <ol class="shelf__labels" id="labels" aria-live="polite"></ol>
+        <button type="button" class="btn shelf__more" id="more" hidden>Show more products</button>
+      </section>
+
+      <aside class="receipt" aria-labelledby="receipt-title">
+        <div class="receipt__paper">
+          <h2 id="receipt-title" class="receipt__title">Webhook receipt</h2>
+          <p class="receipt__sub">Events our platform sent, as received and verified by a subscriber.</p>
+          <ol id="receipt" class="receipt__lines"></ol>
+        </div>
+      </aside>
+    </main>
+
+    <dialog id="detail" class="detail" aria-labelledby="detail-title">
+      <div class="detail__inner" id="detail-body"></div>
+    </dialog>
+
+    <dialog id="erp" class="detail detail--erp" aria-labelledby="erp-title">
+      <div class="detail__inner" id="erp-body"></div>
+    </dialog>
+
+    <section id="graphql" class="gql" aria-labelledby="gql-title">
+      <h2 id="gql-title">Ask the catalog in GraphQL</h2>
+      <p>GraphQL lets an app ask for exactly the fields it needs in a single request. With REST, building a product page takes several calls: the family, each variant, then readiness per channel. Here it is one query. Pick a question, run it, and the answer appears as a table, with the raw JSON underneath.</p>
+      <div class="gql__presets" role="group" aria-label="Example questions">
+        <button type="button" class="btn btn--small" data-preset="coffee">Coffee sizes and prices in English</button>
+        <button type="button" class="btn btn--small" data-preset="gaps">What blocks products from the marketplace</button>
+        <button type="button" class="btn btn--small" data-preset="review">Products waiting for review</button>
+      </div>
+      <form id="gql-form" class="gql__form">
+        <label for="gql-query">Query (you can edit it)</label>
+        <textarea id="gql-query" spellcheck="false" rows="12"></textarea>
+        <button type="submit" class="btn btn--ink">Run query</button>
+      </form>
+      <div id="gql-table" class="gql__table" aria-live="polite"></div>
+      <details class="gql__raw">
+        <summary>Raw JSON response</summary>
+        <pre id="gql-out" class="gql__out" tabindex="0"></pre>
+      </details>
+    </section>
+
+    <footer class="foot">
+      <p>Built by Adrián Valverde Elizondo. Each server instance holds its own sandbox catalog, so feel free to edit, approve and publish.</p>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
