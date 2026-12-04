@@ -6,6 +6,8 @@ A product information (PIM) and product experience (PXM) platform for a supermar
 [![Security](https://github.com/poke1896/pxm-integration-platform/actions/workflows/security.yml/badge.svg)](https://github.com/poke1896/pxm-integration-platform/actions/workflows/security.yml)
 [![Container](https://github.com/poke1896/pxm-integration-platform/actions/workflows/container.yml/badge.svg)](https://github.com/poke1896/pxm-integration-platform/actions/workflows/container.yml)
 
+**Live demo: https://pxm-integration-platform.vercel.app** · [OpenAPI](https://pxm-integration-platform.vercel.app/openapi.json) · [GraphQL section](https://pxm-integration-platform.vercel.app/#graphql)
+
 Every shelf label in the demo is a real API record: the price is a formula, the barcode is drawn from a GS1-validated GTIN, the stamps are channel-readiness scores, and the receipt on the right prints the signed webhooks the platform sends.
 
 ## What it covers
