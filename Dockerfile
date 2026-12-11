@@ -14,7 +14,7 @@ RUN npm run build \
  && npm prune --omit=dev --ignore-scripts
 
 # ---- runtime: distroless = no shell, no package manager, runs as non-root (uid 65532) ----
-FROM gcr.io/distroless/nodejs22-debian13:nonroot@sha256:c73ddeb03e1dc2d579aa111c83d6699c6b8b487e35c0c631d4a3a20229fc25ee
+FROM gcr.io/distroless/nodejs22-debian13:nonroot@sha256:985b7a195968208e02e7af9713e0941b395b71a0cc861f218991076a73a28533
 LABEL org.opencontainers.image.source="https://github.com/poke1896/pxm-integration-platform" \
       org.opencontainers.image.description="PIM/PXM platform: data model, formulas, workflow, REST + GraphQL, signed webhooks, ERP XML integration" \
       org.opencontainers.image.licenses="MIT"
