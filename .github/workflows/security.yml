@@ -44,7 +44,7 @@ jobs:
           --config p/typescript --config p/nodejs --config p/jwt
           --config p/secrets --config p/owasp-top-ten
           --sarif --output semgrep.sarif
-      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+      - uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         if: always()
         with:
           sarif_file: semgrep.sarif
@@ -96,7 +96,7 @@ jobs:
           severity: CRITICAL,HIGH,MEDIUM
           format: sarif
           output: trivy-config.sarif
-      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+      - uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         if: always()
         with:
           sarif_file: trivy-config.sarif
